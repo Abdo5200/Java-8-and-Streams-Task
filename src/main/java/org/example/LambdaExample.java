@@ -45,12 +45,12 @@ public class LambdaExample {
                 return o1.name.compareTo(o2.name);
             }
         };
-        repository.select(userAgeGreaterThan5Predicate,userNameComparator );
+        repository.select(userAgeGreaterThan5Predicate , userNameComparator );
 
 
         banner("Listing users with age > 5 sorted by name - lambda");
         // SOLVED With functional interfaces used directly
-        repository.select(user -> user.age > 5 , (user1,user2)->user1.name.compareTo(user2.name));
+        repository.select(user -> user.age > 5 , (user1 , user2) -> user1.name.compareTo(user2.name));
 
 
         banner("Listing users with age < 10 sorted by age");
@@ -69,12 +69,12 @@ public class LambdaExample {
             }
         };
 
-        repository.select(userAgeLessThan10Predicate, userAgeSort);
+        repository.select(userAgeLessThan10Predicate , userAgeSort);
 
 
         banner("Listing users with age < 10 sorted by age - lambda");
         // SOLVED With functional interfaces used directly
-        repository.select(user -> user.age < 10 , (user1 , user2) -> Integer.compare(user1.age, user2.age));
+        repository.select(user -> user.age < 10 , (user1 , user2) -> Integer.compare(user1.age , user2.age));
 
 
         banner("Listing active users sorted by name");

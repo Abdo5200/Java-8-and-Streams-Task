@@ -81,7 +81,7 @@ public class StreamsExample {
         // SOLVED With functional interfaces used directly
         authors
                 .stream()
-                .flatMap(author-> author.books.stream())
+                .flatMap(author -> author.books.stream())
                 .filter(book -> book.published)
                 .forEach(System.out::println);
 
@@ -135,7 +135,6 @@ public class StreamsExample {
         .stream()
         .filter(activeAuthorPredicate)
         .filter(authorsWithMoreThanOnePublishedBook)
-        .flatMap(authorMapToStream)
         .forEach(System.out::println);
 
         banner("Active authors that have at least one published book - lambda");
