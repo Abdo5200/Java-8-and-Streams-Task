@@ -124,13 +124,6 @@ public class StreamsExample {
             }
         };
 
-        Function<Author,Stream<Author>> authorMapToStream = new Function<Author, Stream<Author>>() {
-            @Override
-            public Stream<Author> apply(Author author) {
-                return Stream.of(author);
-            }
-        };
-
         authors
         .stream()
         .filter(activeAuthorPredicate)
